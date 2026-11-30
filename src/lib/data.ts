@@ -16,6 +16,12 @@ export interface Vehicle {
   image: string;
   alt: string;
   sourceMarket: string;
+  description: string;
+  engine: string;
+  drive: string;
+  seats: number;
+  exteriorColor: string;
+  features: string[];
 }
 
 export interface ImportDestination {
@@ -66,6 +72,20 @@ export const SAMPLE_VEHICLES: Vehicle[] = [
     image: "/images/fleet-toyota.jpg",
     alt: "Toyota Land Cruiser 250 in sky blue parked on rocky terrain",
     sourceMarket: "Japan",
+    description:
+      "A modern take on a Tanzanian favourite. The Land Cruiser 250 blends Toyota's legendary durability with a refined, comfortable cabin — equally at home in the city and upcountry. Sourced directly from Japan's trusted auction market.",
+    engine: "2.4L Turbo Petrol",
+    drive: "All-Wheel Drive",
+    seats: 7,
+    exteriorColor: "Sky Blue",
+    features: [
+      "Reverse camera",
+      "Leather seats",
+      "Apple CarPlay & Android Auto",
+      "Heated front seats",
+      "Adaptive cruise control",
+      "Roof rails",
+    ],
   },
   {
     id: "mercedes-benz-e220d-2023",
@@ -81,6 +101,20 @@ export const SAMPLE_VEHICLES: Vehicle[] = [
     image: "/images/fleet-mercedes.jpg",
     alt: "Silver Mercedes-Benz E-Class sedan driving along a city street",
     sourceMarket: "United Kingdom",
+    description:
+      "Executive comfort with an efficient diesel heart. This E-Class AMG Line arrives from the UK market with a well-documented history and the composed, quiet ride Mercedes-Benz is known for.",
+    engine: "2.0L Turbo Diesel",
+    drive: "Rear-Wheel Drive",
+    seats: 5,
+    exteriorColor: "Silver",
+    features: [
+      "AMG Line styling",
+      "Ambient interior lighting",
+      "Digital instrument cluster",
+      "Parking assist camera",
+      "Dual-zone climate control",
+      "LED headlights",
+    ],
   },
   {
     id: "bmw-x5-2022",
@@ -96,6 +130,20 @@ export const SAMPLE_VEHICLES: Vehicle[] = [
     image: "/images/fleet-bmw.jpg",
     alt: "Dark blue BMW X5 SUV in a minimal studio setting",
     sourceMarket: "Japan",
+    description:
+      "The sporty luxury SUV. The X5 xDrive40i delivers confident all-wheel-drive performance with a premium, driver-focused cabin — a strong all-rounder for Dar es Salaam roads and beyond.",
+    engine: "3.0L Turbo Petrol",
+    drive: "All-Wheel Drive",
+    seats: 5,
+    exteriorColor: "Dark Blue",
+    features: [
+      "Panoramic sunroof",
+      "Harman Kardon sound system",
+      "Wireless charging",
+      "360-degree camera",
+      "Sports leather steering wheel",
+      "Electric tailgate",
+    ],
   },
   {
     id: "range-rover-vogue-2023",
@@ -111,6 +159,20 @@ export const SAMPLE_VEHICLES: Vehicle[] = [
     image: "/images/fleet-rangerover.jpg",
     alt: "Range Rover Vogue overlooking rolling mountain hills",
     sourceMarket: "United Kingdom",
+    description:
+      "The definitive luxury SUV. The Range Rover Vogue pairs commanding presence with first-class comfort, sourced from the UK's premium vehicle market. Currently reserved — contact us to find a similar unit.",
+    engine: "3.0L Turbo Petrol",
+    drive: "All-Wheel Drive",
+    seats: 5,
+    exteriorColor: "Black",
+    features: [
+      "Meridian sound system",
+      "Air suspension",
+      "Massage front seats",
+      "Sliding panoramic roof",
+      "Terrain response system",
+      "Soft-close doors",
+    ],
   },
   {
     id: "lexus-lx600-2022",
@@ -126,6 +188,20 @@ export const SAMPLE_VEHICLES: Vehicle[] = [
     image: "/images/fleet-lexus.jpg",
     alt: "Lexus LX 600 luxury SUV in forest green parked on a gravel field",
     sourceMarket: "Japan",
+    description:
+      "Toyota's flagship luxury SUV, reimagined. The LX 600 combines the Land Cruiser's proven capability with an opulent, serene cabin and the latest twin-turbo power — a premium import option from Japan.",
+    engine: "3.4L Twin-Turbo Petrol",
+    drive: "All-Wheel Drive",
+    seats: 5,
+    exteriorColor: "Forest Green",
+    features: [
+      "Mark Levinson audio",
+      "Semi-aniline leather seats",
+      "Multi-terrain monitor",
+      "Head-up display",
+      "Cooled front seats",
+      "Power side steps",
+    ],
   },
   {
     id: "nissan-patrol-2021",
@@ -141,6 +217,20 @@ export const SAMPLE_VEHICLES: Vehicle[] = [
     image: "/images/fleet-nissan.jpg",
     alt: "Nissan Patrol SUV standing in an arid desert landscape",
     sourceMarket: "South Africa",
+    description:
+      "A legend of capability. The Patrol V8 offers serious towing strength, seven-seat practicality and proven reliability — ideal for families and long-distance travel. Available as an import option from South Africa.",
+    engine: "5.6L V8 Petrol",
+    drive: "Four-Wheel Drive",
+    seats: 7,
+    exteriorColor: "Silver",
+    features: [
+      "Rear entertainment system",
+      "Around-view monitor",
+      "Climate control (3 zones)",
+      "Hill descent control",
+      "Remote engine start",
+      "Roof-mounted DVD player",
+    ],
   },
 ];
 

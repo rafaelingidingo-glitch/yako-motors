@@ -4,7 +4,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { Car } from "lucide-react";
 import { formatMileage, formatTzs, type Vehicle } from "@/lib/data";
-import { useEnquiryStore } from "@/lib/enquiry-store";
 import { EASE } from "@/components/motion-primitives";
 import { cn } from "@/lib/utils";
 
@@ -14,9 +13,14 @@ const AVAILABILITY_STYLES: Record<Vehicle["availability"], string> = {
   "Import Option": "bg-navy text-white",
 };
 
-export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
+export function VehicleCard({
+  vehicle,
+  onViewDetails,
+}: {
+  vehicle: Vehicle;
+  onViewDetails: (vehicle: Vehicle) => void;
+}) {
   const reduced = useReducedMotion();
-  const openEnquiry = useEnquiryStore((s) => s.openEnquiry);
 
   return (
     <motion.article
@@ -97,9 +101,9 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
             </p>
           </div>
           <button
-            onClick={() => openEnquiry()}
+            onClick={() => onViewDetails(vehicle)}
             className="inline-flex h-10 items-center rounded-sm border border-brand px-4 text-xs font-bold uppercase tracking-wider text-brand transition-colors duration-300 hover:bg-brand hover:text-white"
-            aria-label={`Enquire about ${vehicle.make} ${vehicle.model}`}
+            aria-label={`View details about ${vehicle.make} ${vehicle.model}`}
           >
             View Details
           </button>

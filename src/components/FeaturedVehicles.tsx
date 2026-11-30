@@ -19,6 +19,7 @@ import {
   type Vehicle,
 } from "@/lib/data";
 import { VehicleCard } from "@/components/VehicleCard";
+import { VehicleDetailDialog } from "@/components/VehicleDetailDialog";
 import { SectionHeading } from "@/components/SectionHeading";
 import { StaggerContainer } from "@/components/motion-primitives";
 
@@ -40,6 +41,7 @@ const INITIAL_FILTERS = {
 export function FeaturedVehicles() {
   const [filters, setFilters] = useState(INITIAL_FILTERS);
   const [showFilters, setShowFilters] = useState(false);
+  const [detailVehicle, setDetailVehicle] = useState<Vehicle | null>(null);
 
   const filtered: Vehicle[] = useMemo(() => {
     const range = PRICE_RANGES[Number(filters.priceRange)] ?? PRICE_RANGES[0];
@@ -203,7 +205,11 @@ export function FeaturedVehicles() {
             className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
           >
             {filtered.map((vehicle) => (
-              <VehicleCard key={vehicle.id} vehicle={vehicle} />
+              <VehicleCard
+                key={vehicle.id}
+                vehicle={vehicle}
+                onViewDetails={setDetailVehicle}
+              />
             ))}
           </StaggerContainer>
         ) : (
@@ -249,6 +255,13 @@ export function FeaturedVehicles() {
           </p>
         </div>
       </div>
+
+      {/* Vehicle details dialog */}
+      <VehicleDetailDialog
+        vehicle={detailVehicle}
+        open={detailVehicle !== null}
+        onClose={() => setDetailVehicle(null)}
+      />
     </section>
   );
 }

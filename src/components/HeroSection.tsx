@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { EASE } from "@/components/motion-primitives";
 import { useEnquiryStore } from "@/lib/enquiry-store";
 
@@ -102,17 +102,6 @@ export function HeroSection() {
           </motion.div>
         </motion.div>
       </div>
-
-      {/* Scroll cue */}
-      <motion.button
-        onClick={() => scrollTo("#vehicles")}
-        aria-label="Scroll to vehicles"
-        className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 p-2 text-white/60 transition-colors hover:text-white sm:block"
-        animate={reduced ? undefined : { y: [0, 8, 0] }}
-        transition={reduced ? undefined : { duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <ChevronDown className="h-6 w-6" aria-hidden />
-      </motion.button>
     </section>
   );
 }
