@@ -51,7 +51,17 @@ export const BUSINESS = {
   location: "Kawe Maringo, Dar es Salaam, Tanzania",
   instagramHandle: "@magari_yako_tz",
   instagramUrl: "https://www.instagram.com/magari_yako_tz/",
+  whatsappNumber: "+255 722 998 862",
+  whatsappNumberHref: "+255722998862",
 } as const;
+
+/**
+ * Build a WhatsApp chat link, with an optional pre-filled message.
+ */
+export function whatsappLink(message?: string): string {
+  const base = `https://wa.me/${BUSINESS.whatsappNumberHref.replace("+", "")}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+}
 
 /**
  * Sample inventory data for Phase 1 (frontend only).

@@ -14,8 +14,9 @@ import {
   Globe2,
   Check,
   MapPin,
+  MessageCircle,
 } from "lucide-react";
-import { SAMPLE_VEHICLES, BUSINESS, formatMileage, formatTzs, type Vehicle } from "@/lib/data";
+import { SAMPLE_VEHICLES, BUSINESS, formatMileage, formatTzs, whatsappLink, type Vehicle } from "@/lib/data";
 import { VehicleCard } from "@/components/VehicleCard";
 import { EnquireButton } from "@/components/EnquireButton";
 import { Navbar } from "@/components/Navbar";
@@ -183,8 +184,23 @@ export default async function VehicleDetailPage({ params }: PageProps) {
 
                 <div className="mt-8">
                   <EnquireButton vehicleName={vehicleName} />
+                  <a
+                    href={whatsappLink(
+                      `Hello Yako Motors, I am interested in the ${vehicleName} ${vehicle.year} listed at ${formatTzs(vehicle.priceTzs)}.`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-sm border border-navy text-sm font-bold tracking-wide text-navy transition-all duration-300 hover:bg-navy hover:text-white"
+                    aria-label={`Chat with Yako Motors on WhatsApp about the ${vehicleName}`}
+                  >
+                    <MessageCircle
+                      className="h-4 w-4 transition-transform duration-300 group-hover:scale-110"
+                      aria-hidden
+                    />
+                    Chat on WhatsApp
+                  </a>
                   <p className="mt-3 text-center text-xs text-muted-foreground">
-                    Our team will get back to you with next steps and current availability.
+                    WhatsApp: {BUSINESS.whatsappNumber}
                   </p>
                 </div>
 

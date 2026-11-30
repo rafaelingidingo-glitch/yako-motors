@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Instagram, MapPin, ArrowUpRight } from "lucide-react";
-import { BUSINESS, NAV_ITEMS, SAMPLE_VEHICLES, IMPORT_DESTINATIONS } from "@/lib/data";
+import { Instagram, MessageCircle, MapPin, ArrowUpRight } from "lucide-react";
+import { BUSINESS, whatsappLink, NAV_ITEMS, SAMPLE_VEHICLES, IMPORT_DESTINATIONS } from "@/lib/data";
 import { useEnquiryStore } from "@/lib/enquiry-store";
 
 export function Footer() {
@@ -30,16 +30,28 @@ export function Footer() {
               Japan, South Africa, Singapore and the United Kingdom — with a
               straightforward, informed journey.
             </p>
-            <a
-              href={BUSINESS.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2 rounded-sm border border-white/20 px-3.5 py-2 text-xs font-bold tracking-wide text-white transition-colors hover:border-brand-light hover:text-brand-light"
-              aria-label={`Yako Motors on Instagram: ${BUSINESS.instagramHandle}`}
-            >
-              <Instagram className="h-4 w-4" aria-hidden />
-              {BUSINESS.instagramHandle}
-            </a>
+            <div className="mt-5 flex flex-wrap items-center gap-2.5">
+              <a
+                href={BUSINESS.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-sm border border-white/20 px-3.5 py-2 text-xs font-bold tracking-wide text-white transition-colors hover:border-brand-light hover:text-brand-light"
+                aria-label={`Yako Motors on Instagram: ${BUSINESS.instagramHandle}`}
+              >
+                <Instagram className="h-4 w-4" aria-hidden />
+                {BUSINESS.instagramHandle}
+              </a>
+              <a
+                href={whatsappLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-sm border border-white/20 px-3.5 py-2 text-xs font-bold tracking-wide text-white transition-colors hover:border-brand-light hover:text-brand-light"
+                aria-label={`Chat with Yako Motors on WhatsApp: ${BUSINESS.whatsappNumber}`}
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden />
+                WhatsApp {BUSINESS.whatsappNumber}
+              </a>
+            </div>
           </div>
 
           {/* Quick navigation */}
