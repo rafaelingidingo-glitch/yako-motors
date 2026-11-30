@@ -65,14 +65,6 @@ export function HeroSection() {
           animate={reduced ? undefined : "show"}
           className="max-w-3xl"
         >
-          <motion.p
-            variants={line}
-            className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.3em] text-white/85"
-          >
-            <span aria-hidden className="inline-block h-px w-10 bg-brand-light" />
-            Yako Motors
-          </motion.p>
-
           <motion.h1
             variants={line}
             className="text-balance text-5xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl"
