@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { Instagram, MapPin, ArrowUpRight } from "lucide-react";
 import { BUSINESS, NAV_ITEMS, SAMPLE_VEHICLES, IMPORT_DESTINATIONS } from "@/lib/data";
 import { useEnquiryStore } from "@/lib/enquiry-store";
@@ -49,12 +50,12 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5">
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
-                  <a
-                    href={item.href}
+                  <Link
+                    href={`/${item.href}`}
                     className="text-sm font-medium text-white/70 transition-colors hover:text-white"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
               <li>
@@ -76,12 +77,12 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5">
               {SAMPLE_VEHICLES.slice(0, 5).map((vehicle) => (
                 <li key={vehicle.id}>
-                  <a
-                    href="#vehicles"
+                  <Link
+                    href={`/vehicles/${vehicle.id}`}
                     className="text-sm font-medium text-white/70 transition-colors hover:text-white"
                   >
                     {vehicle.make === "Land Rover" ? vehicle.model : `${vehicle.make} ${vehicle.model}`}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

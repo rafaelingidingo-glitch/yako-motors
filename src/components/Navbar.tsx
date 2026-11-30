@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { NAV_ITEMS } from "@/lib/data";
@@ -14,6 +16,14 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const openEnquiry = useEnquiryStore((s) => s.openEnquiry);
+  const pathname = usePathname();
+  const router = useRouter();
+  const isHome = pathname === "/";
+
+  const navHref = useCallback(
+    (href: string) => (isHome ? href : `/${href}`),
+    [isHome]
+  );
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 32);
@@ -60,15 +70,23 @@ export function Navbar() {
     };
   }, [mobileOpen]);
 
-  const onNavClick = useCallback((href: string) => {
-    setMobileOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }, []);
+  const onNavClick = useCallback(
+    (href: string) => {
+      setMobileOpen(false);
+      if (!isHome) {
+        // Navigate back to the home section from a detail page
+        router.push(`/${href}`);
+        return;
+      }
+      const target = document.querySelector(href);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    },
+    [isHome, router]
+  );
 
-  const solid = scrolled || mobileOpen;
+  const solid = scrolled || mobileOpen || !isHome;
 
   return (
     <header
@@ -84,11 +102,13 @@ export function Navbar() {
         className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:h-[4.5rem] lg:px-8"
       >
         {/* Brand */}
-        <a
-          href="#home"
+        <Link
+          href="/"
           onClick={(e) => {
-            e.preventDefault();
-            onNavClick("#home");
+            if (isHome) {
+              e.preventDefault();
+              onNavClick("#home");
+            }
           }}
           className="flex items-center gap-3"
           aria-label="Yako Motors — home"
@@ -108,7 +128,7 @@ export function Navbar() {
               priority
             />
           </span>
-        </a>
+        </Link>
 
         {/* Desktop links */}
         <ul className="hidden items-center gap-1 lg:flex">
@@ -116,8 +136,8 @@ export function Navbar() {
             const isActive = activeSection === item.href.slice(1);
             return (
               <li key={item.href}>
-                <a
-                  href={item.href}
+                <Link
+                  href={navHref(item.href)}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavClick(item.href);
@@ -143,7 +163,7 @@ export function Navbar() {
                       isActive && "scale-x-100"
                     )}
                   />
-                </a>
+                </Link>
               </li>
             );
           })}
@@ -209,8 +229,8 @@ export function Navbar() {
                     show: { opacity: 1, x: 0, transition: { duration: 0.3, ease: EASE } },
                   }}
                 >
-                  <a
-                    href={item.href}
+                  <Link
+                    href={navHref(item.href)}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavClick(item.href);
@@ -222,7 +242,7 @@ export function Navbar() {
                   >
                     {item.label}
                     <ArrowRight className="h-4 w-4 text-muted-foreground" aria-hidden />
-                  </a>
+                  </Link>
                 </motion.li>
               ))}
               <motion.li

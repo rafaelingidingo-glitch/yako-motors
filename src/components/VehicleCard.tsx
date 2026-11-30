@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { Car } from "lucide-react";
 import { formatMileage, formatTzs, type Vehicle } from "@/lib/data";
 import { EASE } from "@/components/motion-primitives";
@@ -13,13 +14,7 @@ const AVAILABILITY_STYLES: Record<Vehicle["availability"], string> = {
   "Import Option": "bg-navy text-white",
 };
 
-export function VehicleCard({
-  vehicle,
-  onViewDetails,
-}: {
-  vehicle: Vehicle;
-  onViewDetails: (vehicle: Vehicle) => void;
-}) {
+export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
   const reduced = useReducedMotion();
 
   return (
@@ -100,13 +95,13 @@ export function VehicleCard({
               {formatTzs(vehicle.priceTzs)}
             </p>
           </div>
-          <button
-            onClick={() => onViewDetails(vehicle)}
+          <Link
+            href={`/vehicles/${vehicle.id}`}
             className="inline-flex h-10 items-center rounded-sm border border-brand px-4 text-xs font-bold uppercase tracking-wider text-brand transition-colors duration-300 hover:bg-brand hover:text-white"
             aria-label={`View details about ${vehicle.make} ${vehicle.model}`}
           >
             View Details
-          </button>
+          </Link>
         </div>
       </div>
     </motion.article>
